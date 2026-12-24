@@ -47,6 +47,7 @@ final class PreferencesWindowController: NSObject, NSWindowDelegate {
             // Re-measured each time it opens, as what it shows changes.
             window.setContentSize(fittingSize(on: window.screen ?? NSScreen.main))
         }
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         // After an update whose notes weren't seen yet.
@@ -99,6 +100,11 @@ private struct PreferencesView: View {
                     .help("Quitting DockMirror asks first, so a stray ⌘Q doesn't stop the Dock syncing.")
                 Toggle("Show in Dock", isOn: $showInDock)
                     .help("Adds a Dock icon whose right-click menu opens these settings.")
+                if !showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $showInMenuBar)
                 Toggle("Put in ToolHUD’s menu while ToolHUD is running", isOn: $hub.foldIntoToolHUD)
                     .help("ToolHUD shows this menu as a submenu of its own, and DockMirror’s icon leaves the menu bar until ToolHUD quits.")

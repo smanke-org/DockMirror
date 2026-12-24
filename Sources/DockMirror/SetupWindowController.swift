@@ -26,6 +26,7 @@ final class SetupWindowController {
         }
         // Ordering the window front together with activating is what makes an
         // accessory app actually come forward on macOS 27.
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }

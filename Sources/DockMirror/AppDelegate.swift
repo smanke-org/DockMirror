@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusMenu: StatusMenuController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         #if DEBUG
         // A test run of the agent CLI (APP_STORE): its own sync folder, backups and settings,
         // and the agent socket. It never writes the Dock (every pass is a dry run), and nothing
